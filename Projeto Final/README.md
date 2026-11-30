@@ -3,7 +3,6 @@
 **Disciplina:** Internet das Coisas (IoT) — 2026.2  
 **Instituição:** Instituto Federal da Paraíba (IFPB)  
 **Alunos:** Caio Lívio Leite Muniz Dantas e Rafael Berg Medeiros Miranda  
-**Professor:** Alisson Vasconcelos de Brito  
 
 ---
 
