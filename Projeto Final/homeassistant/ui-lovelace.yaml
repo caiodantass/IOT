@@ -1,0 +1,102 @@
+title: Central de Comando de Gotham
+views:
+  - title: Batcaverna
+    path: batcaverna
+    icon: mdi:bat
+    badges:
+      - entity: switch.bat_sinal
+        name: Bat-Sinal
+      - entity: binary_sensor.node_a_bat_button
+        name: Node A (Botão)
+      - entity: binary_sensor.node_b_bat_sinal
+        name: Node B (Farol)
+    cards:
+      # Cabeçalho Tático
+      - type: markdown
+        content: >
+          # 🦇 CENTRAL DE COMANDO · DPGC
+          **Departamento de Polícia de Gotham City** | *Sistema Tático Home Assistant*
+          
+          ---
+          *Monitoramento e Atuação Remota via MQTT com Persistência e Heartbeat*
+
+      # Linha Principal de Controle e Status dos ESP32
+      - type: horizontal-stack
+        cards:
+          - type: button
+            entity: switch.bat_sinal
+            name: Bat-Sinal
+            icon: mdi:spotlight-beam
+            show_name: true
+            show_state: true
+            show_icon: true
+            tap_action:
+              action: toggle
+            hold_action:
+              action: more-info
+
+          - type: entities
+            title: Status da Rede & Nós ESP32
+            show_header_toggle: false
+            entities:
+              - entity: binary_sensor.node_a_bat_button
+                name: Node A (Bat-Button · GPIO 4)
+                icon: mdi:radiobox-marked
+              - entity: binary_sensor.node_b_bat_sinal
+                name: Node B (Bat-Sinal · GPIO 10)
+                icon: mdi:led-on
+              - entity: switch.bat_sinal
+                name: Atuador do Bat-Sinal
+                icon: mdi:flashlight
+
+      # Histórico Visual Recente (Escala de 1 hora para enxergar acionamentos rápidos de 30s)
+      - type: history-graph
+        title: Linha do Tempo de Acionamentos (Última Hora)
+        hours_to_show: 1
+        refresh_interval: 10
+        entities:
+          - entity: switch.bat_sinal
+            name: Bat-Sinal
+
+      # Registro em Tempo Real de Eventos (Logbook Detalhado)
+      - type: logbook
+        title: Registro de Eventos e Auditoria Tática
+        hours_to_show: 4
+        entities:
+          - switch.bat_sinal
+          - binary_sensor.node_a_bat_button
+          - binary_sensor.node_b_bat_sinal
+
+  # Segunda Aba: Histórico Consolidado de 24 Horas
+  - title: Histórico 24h
+    path: historico
+    icon: mdi:chart-timeline-variant
+    cards:
+      - type: markdown
+        content: >
+          ### 📊 Telemetria Consolidada das Últimas 24 Horas
+          Histórico armazenado no banco nativo SQLite do Home Assistant Core.
+
+      - type: history-graph
+        title: Acionamentos do Bat-Sinal (24h)
+        hours_to_show: 24
+        entities:
+          - entity: switch.bat_sinal
+            name: Estado do Bat-Sinal
+
+      - type: history-graph
+        title: Conectividade dos Nós de Borda (24h)
+        hours_to_show: 24
+        entities:
+          - entity: binary_sensor.node_a_bat_button
+            name: Presença Node A
+          - entity: binary_sensor.node_b_bat_sinal
+            name: Presença Node B
+
+      - type: logbook
+        title: Histórico de Transições (24 Horas)
+        hours_to_show: 24
+        entities:
+          - switch.bat_sinal
+          - binary_sensor.node_a_bat_button
+          - binary_sensor.node_b_bat_sinal

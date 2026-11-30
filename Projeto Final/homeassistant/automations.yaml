@@ -1,0 +1,47 @@
+- id: batsignal_auto_off
+  alias: Seguranca - desligar Bat-Sinal apos 30s
+  description: Apaga o refletor se ele permanecer ligado por 30 segundos.
+  mode: single
+  triggers:
+    - trigger: state
+      entity_id: switch.bat_sinal
+      to: "on"
+      for: "00:00:30"
+  actions:
+    - action: switch.turn_off
+      target:
+        entity_id: switch.bat_sinal
+
+- id: batsignal_alerta_botao
+  alias: Alerta critico - botao fisico
+  description: Notificacao persistente quando o Comissario Gordon aperta o botao.
+  mode: queued
+  triggers:
+    - trigger: mqtt
+      topic: gotham/dpgc/berg_caio/origem
+      payload: BOTAO_ON
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: Alerta critico
+        message: Bat-Sinal acionado pelo botao fisico do Comissario Gordon.
+        notification_id: gotham_botao
+
+- id: batsignal_alerta_offline
+  alias: Alerta critico - no offline
+  description: Notificacao persistente quando um ESP32 fica offline.
+  mode: queued
+  triggers:
+    - trigger: state
+      entity_id:
+        - binary_sensor.node_a_bat_button
+        - binary_sensor.node_b_bat_sinal
+      to:
+        - "off"
+        - "unavailable"
+  actions:
+    - action: persistent_notification.create
+      data:
+        title: No tatico offline
+        message: "{{ trigger.to_state.name }} ficou {{ trigger.to_state.state }}."
+        notification_id: "gotham_offline_{{ trigger.entity_id }}"

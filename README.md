@@ -1,43 +1,44 @@
-🌐 Internet das Coisas (IoT)
+﻿# 🌐 Internet das Coisas (IoT) — 2026.2
 
-Repositório com atividades de laboratório da disciplina de Internet das Coisas, organizadas por exercício/atividade.
-Feito pelo aluno Caio Lívio Leite Muniz Dantas como parte dos estudos da matéria.
+Repositório central com atividades e projetos práticos de laboratório da disciplina de **Internet das Coisas (IoT)** do Instituto Federal da Paraíba (IFPB).
 
-🧠 Descrição
+**Aluno:** Caio Lívio Leite Muniz Dantas  
+**Colega de Bancada:** Rafael Berg Medeiros Miranda  
+**Professor:** Dr. Alisson Vasconcelos de Brito  
 
-Este projeto reúne uma coleção de exercícios e atividades práticas realizadas ao longo da disciplina de Internet das Coisas.
-O conteúdo foca principalmente em conceitos fundamentais da área de IoT — como integração de sensores e atuadores, microcontroladores (ESP32), conectividade, barramentos de comunicação (I2C, SPI, UART) e simulação de dispositivos — aplicados em linguagem C/C++.
+---
 
-📂 Estrutura do Repositório
+## 🧠 Descrição Geral
 
-O repositório está organizado em pastas/arquivos de atividades numeradas, por exemplo:
-* Atividade 1
-* Atividade 2
-* …
-* Projeto 1
-* Projeto 2
-* …
+Este repositório reúne a progressão prática realizada ao longo da disciplina, abrangendo microcontroladores ESP32, programação embarcada em C (ESP-IDF), protocolos de comunicação de rede (Wi-Fi, MQTT), gateways Linux embarcados, desenvolvimento web para IoT e integração com plataformas de automação em contêineres Docker.
 
-Cada pasta contém os arquivos específicos da atividade proposta pela disciplina.
+O tema condutor de todos os projetos foi o sistema de acionamento do **Bat-Sinal do Departamento de Polícia de Gotham City (DPGC)**, evoluindo de uma comunicação ponto a ponto básica até uma central de automação industrializada.
 
-💻 Tecnologias
+---
 
-Principais tecnologias e ferramentas utilizadas nas atividades:
+## 📂 Estrutura de Projetos
 
-🧩 Programação em C/C++ (microcontroladores ESP32)
+| Projeto | Título | Foco / Tecnologias | Documentação |
+|---|---|---|:---:|
+| **Projeto 1** | [O Bat-Sinal de Gotham](Projeto%201/README.md) | Dois nós ESP32-S3 (Botão e Refletor LED) comunicando-se via MQTT local. | [README.md](Projeto%201/README.md) |
+| **Projeto 2** | [O Servidor Central do DPGC](Projeto%202/relatorio.md) | Migração do broker para um Gateway Linux dedicado (Raspberry Pi) com auditoria. | [relatorio.md](Projeto%202/relatorio.md) |
+| **Projeto 3** | [A Central de Inteligência de Gotham](Projeto%203/relatorio.md) | Camada em nuvem com Dashboard em React, backend Node.js e banco MySQL. | [relatorio.md](Projeto%203/relatorio.md) |
+| **Projeto Final** | [A Central de Comando no Home Assistant](Projeto%20Final/README.md) | Docker Compose (Mosquitto + Home Assistant), automações táticas e Lovelace. | [relatorio.md](Projeto%20Final/relatorio.md) |
 
-🛠️ Simuladores de hardware e circuitos (Wokwi)
+---
 
-📡 Protocolos de comunicação serial e arquiteturas de IoT
+## 💻 Tecnologias e Ferramentas Utilizadas
 
-(os detalhes dependem de cada atividade específica)
+* **Microcontroladores e Borda:** ESP32-S3, ESP32-C6 com framework **ESP-IDF (v5.x)** em linguagem C (FreeRTOS, `esp-mqtt`, Wi-Fi Station).
+* **Linux Embarcado / Gateway:** Raspberry Pi (Raspberry Pi OS / Debian), utilitários `mosquitto` e `mosquitto-clients`.
+* **Protocolo de Mensageria:** MQTT 3.1.1 / 5.0 (QoS, Retain, Last Will and Testament - LWT, Heartbeat).
+* **Bancos de Dados:** MySQL (relacional) e SQLite nativo (séries temporais do Home Assistant).
+* **Web & Nuvem:** Node.js, Express, Socket.IO, React, Vite.
+* **Infraestrutura Servidora e Automação:** Docker, Docker Compose e **Home Assistant Core** (Dashboard Lovelace e automações orientadas a eventos).
 
-📝 Autor
+---
 
-- Caio Lívio Leite Muniz Dantas
+## 📝 Autores
 
-Aluno responsável pelas atividades e organização deste repositório.
-
-📫 Contato
-
-Caso alguém tenha dúvidas ou queira ver mais projetos, me encontre no GitHub 😄
+* **Caio Lívio Leite Muniz Dantas** ([@caiodantass](https://github.com/caiodantass))
+* **Rafael Berg Medeiros Miranda** ([@RafaelBerg](https://github.com/RafaelBerg))

@@ -1,0 +1,41 @@
+homeassistant:
+  name: Central de Gotham
+  country: BR
+  time_zone: America/Sao_Paulo
+  unit_system: metric
+
+default_config:
+
+lovelace:
+  mode: yaml
+
+automation: !include automations.yaml
+
+mqtt:
+  switch:
+    - name: Bat-Sinal
+      unique_id: gotham_bat_sinal
+      state_topic: gotham/dpgc/berg_caio/batsignal
+      command_topic: gotham/dpgc/berg_caio/batsignal
+      payload_on: BAT_SIGNAL_ON
+      payload_off: BAT_SIGNAL_OFF
+      state_on: BAT_SIGNAL_ON
+      state_off: BAT_SIGNAL_OFF
+      retain: true
+      qos: 1
+      optimistic: false
+  binary_sensor:
+    - name: Node A Bat-Button
+      unique_id: gotham_node_a_bat_button
+      state_topic: gotham/dpgc/berg_caio/availability/bat_button
+      payload_on: ONLINE
+      payload_off: OFFLINE
+      device_class: connectivity
+      expire_after: 90
+    - name: Node B Bat-Sinal
+      unique_id: gotham_node_b_bat_sinal
+      state_topic: gotham/dpgc/berg_caio/availability/bat_sinal
+      payload_on: ONLINE
+      payload_off: OFFLINE
+      device_class: connectivity
+      expire_after: 90
