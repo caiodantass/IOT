@@ -2,10 +2,8 @@
 
 **Disciplina:** Internet das Coisas (IoT)  
 **Instituição:** Instituto Federal de Educação, Ciência e Tecnologia da Paraíba (IFPB)  
-**Curso:** Engenharia Elétrica / Engenharia de Computação  
-**Professor:** Dr. Alisson Vasconcelos de Brito  
+**Curso:** Engenharia de Computação   
 **Alunos:** Caio Lívio Leite Muniz Dantas e Rafael Berg Medeiros Miranda  
-**Data da Entrega e Apresentação:** 01 de Dezembro de 2026  
 
 ---
 
