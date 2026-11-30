@@ -2,10 +2,6 @@
 
 Repositório central com atividades e projetos práticos de laboratório da disciplina de **Internet das Coisas (IoT)** do Instituto Federal da Paraíba (IFPB).
 
-**Aluno:** Caio Lívio Leite Muniz Dantas  
-**Colega de Bancada:** Rafael Berg Medeiros Miranda  
-**Professor:** Dr. Alisson Vasconcelos de Brito  
-
 ---
 
 ## 🧠 Descrição Geral
